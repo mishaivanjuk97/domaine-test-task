@@ -1,0 +1,13 @@
+{
+  "name": "domaine-test-theme",
+  "scripts": {
+    "tw:dev": "npx @tailwindcss/cli -i src/tailwind-input.css -o theme/assets/tailwind-output.css --watch",
+    "tw:build": "npx @tailwindcss/cli -i src/tailwind-input.css -o theme/assets/tailwind-output.css --minify",
+    "dev": "npm run tw:dev & shopify theme dev --path theme",
+    "deploy": "npm run tw:build && shopify theme push --path theme"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.2.4",
+    "tailwindcss": "^4.2.4"
+  }
+}

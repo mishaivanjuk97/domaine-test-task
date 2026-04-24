@@ -1,0 +1,11 @@
+@import "tailwindcss/theme" prefix(tw);
+@import "tailwindcss/utilities" prefix(tw);
+
+@source "../theme/snippets/*.liquid";
+@source "../theme/sections/*.liquid";
+@source "../theme/blocks/*.liquid";
+@source "../theme/layout/*.liquid";
+@source "../theme/templates/*.liquid";
+@source "../theme/assets/*.js";
+
+@theme {}
