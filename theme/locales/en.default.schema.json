@@ -371,6 +371,7 @@
     "product_card_media": "Media",
     "product_card_rendering": "Product card rendering",
     "product_cards": "Product cards",
+    "custom_product_grid": "Custom product grid",
     "product_description": "Description",
     // Layout option for displaying products in rows and columns
     "product_grid": "Grid",
@@ -1013,6 +1014,12 @@
     // Checkbox to enable image carousel within product cards
     "product_card_carousel": "Show carousel",
     "product_cards": "Product cards",
+    "custom_product_card": "Custom product card",
+    "color_option_name": "Color option name",
+    "color_option_name_info": "Enter the exact name of the product option used for color variants (e.g. \"Color\", \"Colour\", \"Farbe\").",
+    "columns": "Columns",
+    "top_padding": "Top padding",
+    "bottom_padding": "Bottom padding",
     "product_count": "Product count",
     "product_pages": "Product pages",
     "product_templates": "Product templates",

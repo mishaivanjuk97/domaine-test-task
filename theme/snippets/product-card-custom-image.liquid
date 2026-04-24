@@ -1,0 +1,72 @@
+{%- doc -%}
+  Product card image area with:
+  - Primary image (variant featured image)
+  - Secondary hover image (from variant metafield domaine.hover_image)
+  - Sale badge overlay
+
+  @param {object} product - The product object
+  @param {object} current_variant - The currently selected variant
+  @param {boolean} is_on_sale - Whether the variant is on sale
+{%- enddoc -%}
+
+{%- liquid
+  assign primary_image = current_variant.featured_image | default: product.featured_image
+  assign hover_image = current_variant.metafields.domaine.hover_image.value
+-%}
+
+<a
+  href="{{ product.url }}?variant={{ current_variant.id }}"
+  class="js-image-container tw:block tw:relative tw:overflow-hidden tw:rounded-[20px] tw:border tw:border-card-border tw:bg-white tw:w-[315px] tw:h-[340px] tw:max-w-full tw:p-[20px] tw:mb-[15px]"
+  aria-label="{{ 'content.product_card_custom_image_label' | t: product_title: product.title, variant_title: current_variant.title }}"
+>
+  {%- if is_on_sale -%}
+    <span
+      class="js-sale-badge tw:absolute tw:top-5 tw:left-5 tw:z-1 tw:inline-block tw:py-[6px] tw:px-[15px] tw:text-[15px] tw:leading-[16px] tw:font-medium tw:font-badge tw:text-badge tw:border tw:border-badge tw:rounded-full tw:bg-white"
+    >
+      {{ 'content.product_card_custom_on_sale' | t }}
+    </span>
+  {%- endif -%}
+
+  <div class="tw:relative tw:w-full tw:h-full tw:leading-[0]">
+    {%- if primary_image -%}
+      <img
+        src="{{ primary_image | image_url: width: 600 }}"
+        srcset="
+          {{ primary_image | image_url: width: 300 }} 300w,
+          {{ primary_image | image_url: width: 450 }} 450w,
+          {{ primary_image | image_url: width: 600 }} 600w,
+          {{ primary_image | image_url: width: 900 }} 900w
+        "
+        sizes="(min-width: 1200px) 275px, (min-width: 768px) 25vw, 40vw"
+        alt="{{ primary_image.alt | escape | default: product.title }}"
+        width="{{ primary_image.width }}"
+        height="{{ primary_image.height }}"
+        loading="lazy"
+        class="js-primary-image tw:absolute tw:inset-0 tw:w-full tw:h-full tw:object-contain tw:object-center tw:transition-opacity tw:duration-300 tw:ease-in-out group-hover:tw:opacity-0"
+      >
+
+      {%- if hover_image -%}
+        <img
+          src="{{ hover_image | image_url: width: 600 }}"
+          srcset="
+            {{ hover_image | image_url: width: 300 }} 300w,
+            {{ hover_image | image_url: width: 450 }} 450w,
+            {{ hover_image | image_url: width: 600 }} 600w,
+            {{ hover_image | image_url: width: 900 }} 900w
+          "
+          sizes="(min-width: 1200px) 275px, (min-width: 768px) 25vw, 40vw"
+          alt="{{ 'content.product_card_custom_alternate_view' | t: product_title: product.title }}"
+          width="{{ hover_image.width }}"
+          height="{{ hover_image.height }}"
+          loading="lazy"
+          class="js-hover-image tw:absolute tw:inset-0 tw:w-full tw:h-full tw:object-contain tw:object-center tw:opacity-0 tw:transition-opacity tw:duration-300 tw:ease-in-out group-hover:tw:opacity-100"
+          aria-hidden="true"
+        >
+      {%- endif -%}
+    {%- else -%}
+      <div class="tw:flex tw:items-center tw:justify-center tw:w-full tw:h-full tw:text-gray-300">
+        {{ 'product-1' | placeholder_svg_tag }}
+      </div>
+    {%- endif -%}
+  </div>
+</a>

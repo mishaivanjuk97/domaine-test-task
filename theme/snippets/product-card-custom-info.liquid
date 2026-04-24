@@ -1,0 +1,47 @@
+{%- doc -%}
+  Vendor, product title, and pricing (regular or sale).
+
+  @param {object} product - The product object
+  @param {object} current_variant - The currently selected variant
+  @param {boolean} is_on_sale - Whether the variant has a compare-at price
+{%- enddoc -%}
+
+{%- liquid
+  assign price = current_variant.price | money
+  assign compare_at_price = current_variant.compare_at_price | money
+-%}
+
+<div class="js-product-info tw:flex tw:flex-col">
+  {%- if product.vendor != blank -%}
+    <p class="tw:text-[14px] tw:leading-[16px] tw:font-normal tw:text-body tw:m-0 tw:mb-[6px]">
+      {{ product.vendor }}
+    </p>
+  {%- endif -%}
+
+  <h3 class="tw:text-[16px] tw:leading-[18px] tw:font-body tw:font-medium tw:text-title tw:m-0 tw:mb-[6px]">
+    <a
+      href="{{ product.url }}?variant={{ current_variant.id }}"
+      class="js-title-link tw:no-underline tw:text-inherit hover:tw:underline focus-visible:tw:underline focus-visible:tw:outline-none"
+    >
+      {{ product.title }}
+    </a>
+  </h3>
+
+  <div
+    class="js-price-container tw:flex tw:items-center tw:gap-2"
+    aria-label="{% if is_on_sale %}{{ 'content.product_card_custom_sale_price_label' | t: price: price, compare_at_price: compare_at_price }}{% else %}{{ price }}{% endif %}"
+  >
+    {%- if is_on_sale -%}
+      <span class="tw:text-[14px] tw:leading-[16px] tw:font-normal tw:text-body tw:line-through" aria-hidden="true">
+        {{ compare_at_price }}
+      </span>
+      <span class="tw:text-[14px] tw:leading-[16px] tw:font-normal tw:text-sale" aria-hidden="true">
+        {{ price }}
+      </span>
+    {%- else -%}
+      <span class="tw:text-[14px] tw:leading-[16px] tw:font-normal tw:text-body">
+        {{ price }}
+      </span>
+    {%- endif -%}
+  </div>
+</div>

@@ -2103,6 +2103,17 @@
         "id": "product_card_carousel",
         "label": "t:settings.product_card_carousel",
         "default": true
+      },
+      {
+        "type": "header",
+        "content": "t:settings.custom_product_card"
+      },
+      {
+        "type": "text",
+        "id": "color_option_name",
+        "label": "t:settings.color_option_name",
+        "default": "Color",
+        "info": "t:settings.color_option_name_info"
       }
     ]
   },

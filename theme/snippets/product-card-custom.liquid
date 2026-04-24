@@ -1,0 +1,104 @@
+{%- doc -%}
+  Custom product card for collection page.
+
+  Features:
+  - Sale badge + discounted pricing
+  - Color swatch variant switching (images, price, URLs update)
+  - Hover image swap via variant metafield `domaine.hover_image`
+  - Brand / title / price elements
+
+  @param {object} product - The product object
+{%- enddoc -%}
+
+{%- liquid
+  assign color_option_name = settings.color_option_name | default: 'Color'
+  assign current_variant = product.selected_or_first_available_variant
+
+  assign color_option = nil
+  assign color_option_index = nil
+  for option in product.options_with_values
+    if option.name == color_option_name
+      assign color_option_index = forloop.index0
+      assign color_option = option
+      break
+    endif
+  endfor
+
+  assign is_on_sale = false
+  if current_variant.compare_at_price > current_variant.price
+    assign is_on_sale = true
+  endif
+-%}
+
+<product-card-custom
+  class="tw:group tw:flex tw:flex-col tw:w-[315px] tw:max-w-full tw:font-body"
+  data-product-id="{{ product.id }}"
+  data-product-url="{{ product.url }}"
+  data-color-option-index="{{ color_option_index }}"
+  data-currency="{{ cart.currency.iso_code | default: 'USD' }}"
+  data-money-format="{{ shop.money_format | escape }}"
+  data-t-on-sale="{{ 'content.product_card_custom_on_sale' | t | escape }}"
+  data-t-selected-color="{{ 'content.product_card_custom_selected_color' | t | escape }}"
+  data-t-sold-out-notice="{{ 'content.product_card_custom_sold_out_notice' | t | escape }}"
+  data-t-sale-price-label="{{ 'content.product_card_custom_sale_price_label' | t | escape }}"
+>
+  {% render 'product-card-custom-image',
+    product: product,
+    current_variant: current_variant,
+    is_on_sale: is_on_sale
+  %}
+
+  {%- if color_option != blank -%}
+    {% render 'product-card-custom-swatches',
+      product: product,
+      color_option: color_option,
+      current_variant: current_variant,
+      color_option_index: color_option_index
+    %}
+  {%- endif -%}
+
+  {% render 'product-card-custom-info',
+    product: product,
+    current_variant: current_variant,
+    is_on_sale: is_on_sale
+  %}
+
+  <script type="application/json" data-variants>
+    [
+      {%- for variant in product.variants -%}
+        {%- assign hover_img = variant.metafields.domaine.hover_image.value -%}
+        {
+          "id": {{ variant.id }},
+          "available": {{ variant.available }},
+          "price": {{ variant.price }},
+          "compare_at_price": {{ variant.compare_at_price | default: 'null' }},
+          "title": {{ variant.title | json }},
+          "option1": {{ variant.option1 | json }},
+          "option2": {{ variant.option2 | json }},
+          "option3": {{ variant.option3 | json }},
+          "featured_image":
+            {%- if variant.featured_image -%}
+              {
+                "src": {{ variant.featured_image.src | image_url | json }},
+                "alt": {{ variant.featured_image.alt | json }},
+                "width": {{ variant.featured_image.width }},
+                "height": {{ variant.featured_image.height }}
+              }
+            {%- else -%}
+              null
+            {%- endif -%},
+          "hover_image":
+            {%- if hover_img -%}
+              {
+                "src": {{ hover_img | image_url | json }},
+                "width": {{ hover_img.width }},
+                "height": {{ hover_img.height }}
+              }
+            {%- else -%}
+              null
+            {%- endif -%}
+        }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  </script>
+</product-card-custom>

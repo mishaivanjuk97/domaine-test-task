@@ -1,0 +1,98 @@
+{%- doc -%}
+  Color swatches.
+
+  Gets swatch colors from the global shopify.color-pattern
+  metaobject by handle, depending on the variant color option
+  value.
+
+  @param {object} product - The product object
+  @param {object} color_option - The color option from product.options_with_values
+  @param {object} current_variant - The currently selected variant
+  @param {number} color_option_index - 0-based index of the color option
+{%- enddoc -%}
+
+{%- liquid
+  assign option_position = color_option_index | plus: 1
+  if option_position == 1
+    assign current_color = current_variant.option1
+  elsif option_position == 2
+    assign current_color = current_variant.option2
+  elsif option_position == 3
+    assign current_color = current_variant.option3
+  endif
+-%}
+
+<fieldset
+  class="js-swatch-container tw:flex tw:flex-wrap tw:gap-[8px] tw:items-center tw:border-0 tw:p-0 tw:m-0 tw:mb-[15px]"
+  role="radiogroup"
+  aria-label="{{ 'content.product_card_custom_color_options' | t: product_title: product.title }}"
+>
+  <legend class="tw:sr-only">{{ 'content.product_card_custom_select_color' | t }}</legend>
+
+  {%- for value in color_option.values -%}
+    {%- liquid
+      assign is_selected = false
+      if value.name == current_color
+        assign is_selected = true
+      endif
+
+      assign color_handle = value.name | handleize
+      assign swatch_color = metaobjects['shopify--color-pattern'][color_handle].color
+      if swatch_color == blank
+        assign swatch_color = value.name | downcase
+      endif
+
+      assign matching_variant = nil
+      for variant in product.variants
+        if option_position == 1
+          assign variant_color = variant.option1
+        elsif option_position == 2
+          assign variant_color = variant.option2
+        elsif option_position == 3
+          assign variant_color = variant.option3
+        endif
+        if variant_color == value.name
+          assign matching_variant = variant
+          break
+        endif
+      endfor
+
+      assign variant_available = false
+      if matching_variant and matching_variant.available
+        assign variant_available = true
+      endif
+    -%}
+
+    <label class="tw:relative tw:cursor-pointer" title="{{ value.name }}">
+      <input
+        type="radio"
+        name="color-{{ product.id }}"
+        value="{{ value.name | escape }}"
+        class="tw:sr-only tw:peer"
+        {% if is_selected %}checked{% endif %}
+        data-variant-id="{{ matching_variant.id }}"
+        data-option-value="{{ value.name | escape }}"
+        data-option-index="{{ color_option_index }}"
+        aria-label="{{ value.name }}{% unless variant_available %} {{ 'content.product_card_custom_sold_out_suffix' | t }}{% endunless %}"
+      >
+
+      <span
+        class="
+          tw:block tw:w-[20px] tw:h-[20px] tw:rounded-full
+          peer-checked:tw:outline peer-checked:tw:outline-1
+          peer-checked:tw:outline-offset-2 peer-checked:tw:outline-swatch-active
+          peer-focus-visible:tw:ring-2 peer-focus-visible:tw:ring-offset-2
+          {% unless variant_available %}tw:opacity-50 tw:cursor-not-allowed{% endunless %}
+        "
+        style="background-color: {{ swatch_color }};"
+        aria-hidden="true"
+      ></span>
+
+      {%- unless variant_available -%}
+        <span class="tw:absolute tw:inset-0 tw:flex tw:items-center tw:justify-center" aria-hidden="true">
+          <span class="tw:block tw:w-[24px] tw:h-px tw:bg-gray-500 tw:rotate-45"></span>
+        </span>
+      {%- endunless -%}
+    </label>
+  {%- endfor -%}
+</fieldset>

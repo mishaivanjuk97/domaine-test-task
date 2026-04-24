@@ -8,4 +8,58 @@
 @source "../theme/templates/*.liquid";
 @source "../theme/assets/*.js";
 
-@theme {}
+@theme {
+  --color-card-border: #e8e8e8;
+  --color-badge: #FF0000;
+  --color-title: #0A4874;
+  --color-sale: #FF0000;
+  --color-body: #111111;
+  --color-swatch-active: #0A4874;
+
+  --font-body: var(--font-body--family);
+  --font-badge: var(--font-accent--family);
+}
+
+.tw\:group:hover .group-hover\:tw\:opacity-0 {
+  opacity: 0;
+}
+
+.tw\:group:hover .group-hover\:tw\:opacity-100 {
+  opacity: 1;
+}
+
+.tw\:peer:checked ~ .peer-checked\:tw\:outline {
+  outline-style: solid;
+}
+
+.tw\:peer:checked ~ .peer-checked\:tw\:outline-1 {
+  outline-width: 1px;
+}
+
+.tw\:peer:checked ~ .peer-checked\:tw\:outline-offset-2 {
+  outline-offset: 2px;
+}
+
+.tw\:peer:checked ~ .peer-checked\:tw\:outline-swatch-active {
+  outline-color: var(--tw-color-swatch-active);
+}
+
+.tw\:peer:focus-visible ~ .peer-focus-visible\:tw\:ring-2 {
+  box-shadow: 0 0 0 2px var(--tw-color-swatch-active);
+}
+
+.tw\:peer:focus-visible ~ .peer-focus-visible\:tw\:ring-offset-2 {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--tw-color-swatch-active);
+}
+
+.hover\:tw\:underline:hover {
+  text-decoration-line: underline;
+}
+
+.focus-visible\:tw\:underline:focus-visible {
+  text-decoration-line: underline;
+}
+
+.focus-visible\:tw\:outline-none:focus-visible {
+  outline: none;
+}
